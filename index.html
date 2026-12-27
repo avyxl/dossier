@@ -207,7 +207,7 @@
             <div class="form-group">
                 <label><span>Passkey</span> <span id="strength-meter"></span></label>
                 <div class="pass-row">
-                    <input type="password" id="enc-pass" placeholder="passkey..." oninput="checkStrength()">
+                    <input type="password" id="enc-pass" placeholder="passkey (optional)..." oninput="checkStrength()">
                     <button class="action-btn secondary" style="width:auto; padding:0 20px;" onclick="genPass()">Gen</button>
                 </div>
             </div>
@@ -319,7 +319,7 @@
 
             <div class="form-group">
                 <label>Passkey</label>
-                <input type="password" id="dec-pass" placeholder="passkey...">
+                <input type="password" id="dec-pass" placeholder="passkey (only if the note has one)...">
             </div>
 
             <button class="action-btn" style="margin-top: 12px;" onclick="processDecrypt()">Decrypt Payload</button>
@@ -428,6 +428,9 @@
             document.getElementById('app-container').classList.add('visible');
             setTimeout(() => { o.style.display = 'none'; checkUrlHash(); }, 1200);
         }, 1400));
+
+        // used when no passkey is set; it's public, so those notes aren't private from anyone holding them
+        const NO_PASS = 'dossier-open-note';
 
         // --- VIDEO HOSTING ---
         const VIDEO_API = 'https://nameless-feather-8be8.adammohamedali01.workers.dev';
@@ -651,9 +654,9 @@
         async function processEncrypt(mode) {
             if (encrypting) return;
             const text = document.getElementById('enc-text').value;
-            const pass = document.getElementById('enc-pass').value;
+            const pass = document.getElementById('enc-pass').value || NO_PASS;
             if(!text && !pendingFile) { playSound('error'); toast('payload or file required'); return; }
-            if(!pass) { playSound('error'); toast('passkey required'); return; }
+            
 
             if(typeof CryptoJS === 'undefined') { playSound('error'); toast('crypto library failed to load'); return; }
             const burn = document.getElementById('enc-burn').checked;
@@ -775,13 +778,13 @@
 
         async function processDecrypt() {
             let codeInput = document.getElementById('dec-code').value.trim();
-            const pass = document.getElementById('dec-pass').value;
+            const pass = document.getElementById('dec-pass').value || NO_PASS;
             
             if (importedFilePayload) {
                 codeInput = importedFilePayload;
             }
 
-            if(!codeInput || !pass) { playSound('error'); toast('vector and passkey required'); return; }
+            if(!codeInput) { playSound('error'); toast('paste a link or code first'); return; }
 
             if(typeof CryptoJS === 'undefined') { playSound('error'); toast('crypto library failed to load'); return; }
 
@@ -894,7 +897,7 @@
 
             } catch(e) {
                 playSound('error');
-                toast("decryption failed. incorrect passkey.");
+                toast("could not open. check the passkey.");
             }
         }
 
