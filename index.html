@@ -433,7 +433,7 @@
         const NO_PASS = 'dossier-open-note';
 
         // --- VIDEO HOSTING ---
-        const VIDEO_API = 'https://nameless-feather-8be8.adammohamedali01.workers.dev';
+        const VIDEO_API = 'https://video.dossiervids.workers.dev';
         const VIDEO_MAX = 40 * 1024 * 1024;
 
         function uploadVideo() {
@@ -539,12 +539,12 @@
         }
 
         // --- SETTINGS ---
-        const DEFAULT_API_URL = (() => { try { return atob(["dmVkLnNyZ","Wtyb3cuMT","BpbGFkZW1","haG9tbWFk","YS5yZWlzc","29kLy86c3","B0dGg="].join("")).split("").reverse().join(""); } catch(e) { return ""; } })();
+        const DEFAULT_API_URL = (() => { try { return atob(["dmVkLnNyZ","Wtyb3cuc2","RpdnJlaXN","zb2QucmVp","c3NvZC8vO","nNwdHRo"].join("")).split("").reverse().join(""); } catch(e) { return ""; } })();
         const HARD_MAX_MB = 12;
         let cfg = { api: DEFAULT_API_URL, maxMB: 3, ttl: 86400 };
         try {
             const saved = JSON.parse(localStorage.getItem('dsr_cfg') || '{}');
-            if (typeof saved.api === 'string') cfg.api = saved.api;
+            if (typeof saved.api === 'string' && !/^https:\/\/dossier\.[a-z0-9-]+\.workers\.dev\/*$/i.test(saved.api)) cfg.api = saved.api;
             if (saved.maxMB >= 1 && saved.maxMB <= HARD_MAX_MB) cfg.maxMB = saved.maxMB;
             if (saved.ttl > 0) cfg.ttl = saved.ttl;
         } catch(e) {}
